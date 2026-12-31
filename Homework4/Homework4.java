@@ -1,4 +1,4 @@
-//未使用AI
+// 原版未使用 AI，本次由 AI 協助檢查及修改。
 
 package OOP2.Homework4;
 import java.awt.*;
@@ -10,36 +10,37 @@ import java.util.Random;
 
 public class Homework4 extends JFrame implements ActionListener{
 
-    static Homework4 frm = new Homework4();
-    static JLabel lbl = new JLabel("-");
-    static JButton btn = new JButton("擲骰子");
-    static  JLabel lbl2 = new JLabel("顯示統計資料");
-    static int count = 0;
-    static int total = 0;
-    static double average = 0;
+    private final JLabel lbl = new JLabel("-");
+    private final JButton btn = new JButton("擲骰子");
+    private final JLabel lbl2 = new JLabel("顯示統計資料");
+    private final Random random = new Random();
+    private int count = 0;
+    private int total = 0;
+    private double average = 0;
 
-public static void main(String args[]){
+    public Homework4() {
+        setSize(400, 320);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
-    frm.setSize(400, 320);// 設定視窗大小
-    frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);// 設定關閉視窗時結束程式
-    frm.setLocationRelativeTo(null);// 把視窗放到螢幕中央。
-    
+        // 元件加入視窗
+        add(lbl2, BorderLayout.NORTH);
+        add(lbl, BorderLayout.CENTER);
+        add(btn, BorderLayout.SOUTH);
 
-    // 元件加入視窗
-    frm.add(lbl2, java.awt.BorderLayout.NORTH);
-    frm.add(lbl, java.awt.BorderLayout.CENTER);
-    frm.add(btn, java.awt.BorderLayout.SOUTH);
+        lbl.setHorizontalAlignment(JLabel.CENTER);
+        lbl.setFont(new Font("Arial", Font.PLAIN, 60));
 
-    lbl.setHorizontalAlignment(JLabel.CENTER);
-    lbl.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 60));
-
-    btn.addActionListener(frm);//把frm登記成btn的監聽者，當btn被按下時，會通知frm執行actionPerformed()方法
-    frm.setVisible(true);
-
+        // 由目前的視窗監聽按鈕事件。
+        btn.addActionListener(this);
     }
-    @Override 
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new Homework4().setVisible(true));
+    }
+
+    @Override
     public void actionPerformed(ActionEvent e){
-        Random random = new Random();
         int dice = random.nextInt(6)+1;
 
         count+=1;

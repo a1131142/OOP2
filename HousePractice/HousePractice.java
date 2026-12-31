@@ -16,13 +16,18 @@ public class HousePractice extends JPanel {
 
         // 2. 太陽：黃色正圓，搭配八條向外延伸的光芒。
         g.setColor(Color.YELLOW);
-        g.fillOval(380, 35, 70, 70);
+        int sunX = 380;
+        int sunY = 35;
+        int diameter = 70;
+        int centerX = sunX + diameter / 2;
+        int centerY = sunY + diameter / 2;
+        g.fillOval(sunX, sunY, diameter, diameter);
         for (int i = 0; i < 8; i++) {
             double angle = Math.toRadians(i * 45);
-            int x1 = 415 + (int) Math.round(45 * Math.cos(angle));
-            int y1 = 70 + (int) Math.round(45 * Math.sin(angle));
-            int x2 = 415 + (int) Math.round(65 * Math.cos(angle));
-            int y2 = 70 + (int) Math.round(65 * Math.sin(angle));
+            int x1 = centerX + (int) Math.round(45 * Math.cos(angle));
+            int y1 = centerY + (int) Math.round(45 * Math.sin(angle));
+            int x2 = centerX + (int) Math.round(65 * Math.cos(angle));
+            int y2 = centerY + (int) Math.round(65 * Math.sin(angle));
             g.drawLine(x1, y1, x2, y2);
         }
 
@@ -51,13 +56,17 @@ public class HousePractice extends JPanel {
         g.fillOval(262, 304, 7, 7);
 
         // 7. 兩扇窗戶：白底、黑框和十字窗框。
+        int windowY = 220;
+        int windowSize = 50;
         for (int x = 170; x <= 280; x += 110) {
+            int middleX = x + windowSize / 2;
+            int middleY = windowY + windowSize / 2;
             g.setColor(Color.WHITE);
-            g.fillRect(x, 220, 50, 50);
+            g.fillRect(x, windowY, windowSize, windowSize);
             g.setColor(Color.BLACK);
-            g.drawRect(x, 220, 50, 50);
-            g.drawLine(x + 25, 220, x + 25, 270);
-            g.drawLine(x, 245, x + 50, 245);
+            g.drawRect(x, windowY, windowSize, windowSize);
+            g.drawLine(middleX, windowY, middleX, windowY + windowSize);
+            g.drawLine(x, middleY, x + windowSize, middleY);
         }
 
         // 8. 在畫面右下角簽名。
